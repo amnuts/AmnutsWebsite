@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>amnuts — thirty</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+          content="Amnuts — a multi-user talker server written in C and available on GitHub.  Thirty years and still going!">
+    <meta name="author" content="Andrew Collington">
+    <meta name="theme-color" content="#2e3440">
+
+    <!-- No-FOUC theme bootstrap. Sets the theme class on <html> before CSS applies. -->
+    <script>
+        (function () {
+            var THEMES = ['nord', 'hackerman', 'indigo', 'embers', 'cobalt', 'solarized', 'dracula', 'synthwave', 'catppuccin', 'vampire', 'mossbank', 'submarine', 'gruvbox', 'monokai', 'phosphor', 'newsprint'];
+            var t = 'nord';
+            try {
+                var s = localStorage.getItem('amnuts-theme');
+                if (s && THEMES.indexOf(s) !== -1) t = s;
+            } catch (e) {
+            }
+            document.documentElement.classList.add('theme-' + t);
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@10..48,300;10..48,400;10..48,500;10..48,600;10..48,700&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml"
+          href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%232e3440"/><text x="16" y="24" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="%238a9bf0">30</text></svg>'>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- topbar -->
+<header class="top">
+    <a class="mark" href="#top" aria-label="amnuts">
+        <span class="mark-glyph">\a/</span>
+        <span class="mark-text">amnuts</span>
+    </a>
+
+    <div class="theme-picker" id="theme-picker">
+        <button class="tp-btn tp-prev" type="button" aria-label="previous theme">‹</button>
+        <button class="tp-current" id="tp-current" type="button" aria-haspopup="listbox" aria-expanded="false"
+                aria-label="open theme menu">
+      <span class="tp-dots" aria-hidden="true">
+        <i class="d1"></i><i class="d2"></i><i class="d3"></i>
+      </span>
+            <span class="tp-name" id="tp-name">nord</span>
+            <span class="tp-caret" aria-hidden="true">▾</span>
+        </button>
+        <button class="tp-btn tp-next" type="button" aria-label="next theme">›</button>
+
+        <div class="tp-menu" id="tp-menu" role="listbox" hidden>
+            <div class="tp-menu-head">
+                <span>themes</span>
+                <span class="tp-hint">[ &amp; ] to cycle</span>
+            </div>
+            <div class="tp-grid" id="tp-grid"><!-- populated by JS --></div>
+        </div>
+    </div>
+
+    <div class="top-meta">
+        <span>v2.5.0</span>
+        <span class="sep">·</span>
+        <span>1996—2026</span>
+    </div>
+</header>
+
+<a id="top"></a>
+
+<main>
+
+    <!-- =========================== HERO =========================== -->
+    <section class="hero">
+        <div class="hero-fig" aria-hidden="true">
+            <span class="hero-fig-eyebrow">AMNUTS / ANNIVERSARY / MMXXVI</span>
+            <div class="poster">
+                <span class="poster-num">30</span>
+            </div>
+            <div class="poster-meta">
+                <span class="meta-line">— release v2.5.0</span>
+                <span class="meta-line">— 1996 → 2026</span>
+                <span class="meta-line">— giving nostalgic love for simpler times!</span>
+            </div>
+        </div>
+
+        <div class="hero-copy">
+            <div class="kicker">
+                <span>anniversary</span>
+                <span class="dot-sep"></span>
+                <span>since 1996</span>
+            </div>
+
+            <h1 class="title">
+                Thirty years of <b>amnuts</b>.
+            </h1>
+
+            <p class="lede">
+                A multi-user <em>talker</em> server, written in C and connected to by telnet.
+                Some old skool cool in the modern media world!
+            </p>
+
+            <div class="cta">
+                <a class="btn primary" href="https://github.com/amnuts/Amnuts">
+                  <span class="btn-ic" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14">
+                        <path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/>
+                    </svg>
+                  </span> view on github <span class="btn-arrow">↗</span>
+                </a>
+                <a class="btn ghost" href="https://github.com/amnuts/Amnuts/releases">
+                    latest release <span class="btn-arrow">↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================== WHAT =========================== -->
+    <section class="what">
+        <div class="sec-head">
+            <span class="sec-num">/01</span>
+            <h2>what is this, exactly</h2>
+            <span class="sec-rule"></span>
+        </div>
+        <div class="what-grid">
+            <p class="big">
+                A <b>talker</b> is a text-based chat system. No jpegs,
+                no videos – we're talking OG emojis here! :-)
+                But it allows anyone to log into an area where they can chat
+                (well, type) in real-time with anyone else from around
+                the world who happens to be logged on at the same time.
+            </p>
+            <div class="what-col">
+                <p>
+                    <em>Amnuts</em> is one of them. It began in 1996 as a fork of Neil Robertson's
+                    <em>NUTS&nbsp;3.3.3</em> codebase and acquired enough of its own commands and
+                    personality (and an additional 40,000 or so lines of code) to become a <b>de 
+                    facto code base for new talkers</b>.
+                </p>
+                <p>
+                    The time of talkers has long passed. However, Amnuts is still around and getting
+                    the occasional update, just waiting for people to remember a simpler time
+                    when everything was text-based, give it some retro love, and spin up their
+                    own talker.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================== GET IT =========================== -->
+    <section class="get">
+        <div class="sec-head">
+            <span class="sec-num">/02</span>
+            <h2>get the source</h2>
+            <span class="sec-rule"></span>
+            <span class="sec-tag">two paths, same destination</span>
+        </div>
+        <div class="paths">
+            <article class="path">
+                <header>
+                    <span class="path-num">a.</span>
+                    <h3>the make path</h3>
+                    <span class="path-note">unix-ish · gcc or clang</span>
+                </header>
+                <pre class="code"><span class="c-mute"># clone, compile, run.</span>
+<span class="c-prompt">$</span> git clone https://github.com/amnuts/Amnuts.git
+<span class="c-prompt">$</span> cd Amnuts
+<span class="c-prompt">$</span> make install</pre>
+                <p class="path-foot">Read <code>docs/compiling</code> if anything refuses to cooperate.</p>
+            </article>
+            <article class="path">
+                <header>
+                    <span class="path-num">b.</span>
+                    <h3>the docker path</h3>
+                    <span class="path-note">anywhere docker runs</span>
+                </header>
+                <pre class="code"><span class="c-mute"># no gcc required.</span>
+<span class="c-prompt">$</span> git clone https://github.com/amnuts/Amnuts.git
+<span class="c-prompt">$</span> cd Amnuts &amp;&amp; ./docker-setup.sh
+<span class="c-prompt">$</span> docker-compose run --rm amnuts make install
+<span class="c-prompt">$</span> docker-compose up -d amnuts</pre>
+                <p class="path-foot">See <code>docs/docker</code> for the rest. amd64 and arm64v8 both supported.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- =========================== TIMELINE =========================== -->
+    <section class="hist">
+        <div class="sec-head">
+            <span class="sec-num">/03</span>
+            <h2>history.log</h2>
+            <span class="sec-rule"></span>
+        </div>
+        <ol class="timeline">
+            <li><span class="t-year">1995</span><span class="t-body"><b>The Beginnings.</b> Andy's talker, <em>Way Out West</em> is created based on Neil Robertson's <em>NUTS</em> 3.3.3 sources.</span></li>
+            <li><span class="t-year">1996</span><span class="t-body"><b>Fork.</b> People ask enough times for the WoW updates that Andy creates a brand-new fork. <em>Andy's modified NUTS</em> is born.</span></li>
+            <li><span class="t-year">1998</span><span class="t-body"><b>A site is born.</b> The first proper website goes live, back in the day when we really supported Netscape 6!</span></li>
+            <li><span class="t-year">2003</span><span class="t-body"><b>v2.3.0</b> The last main version to be released to the public during the height of talkers.</span></li>
+            <li><span class="t-year">2011</span><span class="t-body"><b>Onto GitHub.</b> Source migrates. Tarballs quietly retire to a drawer.</span></li>
+            <li><span class="t-year">2024</span><span class="t-body"><b>v2.4.0.</b> A quiet release.  Yes, it's been a long time, but we're still here.</span></li>
+            <li class="now"><span class="t-year">2026</span><span class="t-body"><b>The Happy 30th!</b> Finally, some proper telnet handling, paging reacts to terminal height, new <code>terminal</code> command, crash fixes, Clang, GNU C23, and this here website.</span></li>
+        </ol>
+    </section>
+
+    <!-- =========================== REPO =========================== -->
+    <section class="repo">
+        <div class="sec-head">
+            <span class="sec-num">/04</span>
+            <h2>around the repo</h2>
+            <span class="sec-rule"></span>
+        </div>
+        <div class="repo-grid">
+            <a class="rcard" href="https://github.com/amnuts/Amnuts"><span class="rcard-eyebrow">source</span><span
+                    class="rcard-title">amnuts code</span><span class="rcard-foot">the code, the README, the makefile <span
+                    class="arr">↗</span></span></a>
+            <a class="rcard" href="https://github.com/amnuts/Amnuts/releases"><span
+                    class="rcard-eyebrow">releases</span><span class="rcard-title">v2.5.0 &amp; the rest</span><span
+                    class="rcard-foot">tagged tarballs, release notes <span class="arr">↗</span></span></a>
+            <a class="rcard" href="https://github.com/amnuts/Amnuts/issues"><span
+                    class="rcard-eyebrow">issues</span><span class="rcard-title">bugs, ideas, regrets</span><span
+                    class="rcard-foot">file one, browse the pile <span class="arr">↗</span></span></a>
+            <a class="rcard" href="https://github.com/amnuts/Amnuts/discussions"><span
+                    class="rcard-eyebrow">discussions</span><span
+                    class="rcard-title">where conversations live</span><span class="rcard-foot">questions, plans, reminiscences <span
+                    class="arr">↗</span></span></a>
+        </div>
+    </section>
+
+    <!-- =========================== CLOSING =========================== -->
+    <section class="closing">
+        <blockquote>
+            <p>Thanks to everyone who ever ran a talker, sent a patch, filed a bug, opened an issue, or just dropped by
+                to see if the lights were still on.</p>
+            <p>The lights are still on.</p>
+            <cite>— Andy, May 2026</cite>
+        </blockquote>
+    </section>
+
+</main>
+
+<footer class="foot">
+    <div class="foot-row">
+        <span class="foot-mark">\a/</span>
+        <span>amnuts</span>
+        <span class="dot-sep"></span>
+        <span class="muted">© Andrew Collington · 1996–2026</span>
+    </div>
+    <nav class="foot-nav">
+        <a href="https://github.com/amnuts/Amnuts">source</a>
+        <a href="https://github.com/amnuts/Amnuts/releases">releases</a>
+        <a href="mailto:talker@amnuts.net">email</a>
+        <a href="https://amnuts.net/">amnuts.net</a>
+    </nav>
+</footer>
+
+<script>
+    (function () {
+        'use strict';
+
+        /* ---------- theme picker ---------- */
+        var THEMES = [
+            {id: 'nord', label: 'Nord', swatch: ['#88c0d0', '#eceff4', '#2e3440']},
+            {id: 'hackerman', label: 'Hackerman', swatch: ['#00ff41', '#c8ffc8', '#000000']},
+            {id: 'indigo', label: 'Indigo', swatch: ['#8a9bf0', '#e8ecff', '#161929']},
+            {id: 'embers', label: 'Embers', swatch: ['#ff8a3c', '#ece4d3', '#161929']},
+            {id: 'cobalt', label: 'Cobalt', swatch: ['#4dabff', '#e0e8ff', '#0a1530']},
+            {id: 'solarized', label: 'Solarized', swatch: ['#cb4b16', '#eee8d5', '#002b36']},
+            {id: 'dracula', label: 'Dracula', swatch: ['#bd93f9', '#f8f8f2', '#282a36']},
+            {id: 'synthwave', label: 'Synthwave', swatch: ['#ff79c6', '#f5e9ff', '#1a0d2e']},
+            {id: 'catppuccin', label: 'Catppuccin', swatch: ['#cba6f7', '#cdd6f4', '#1e1e2e']},
+            {id: 'vampire', label: 'Vampire', swatch: ['#e64564', '#f5e6ea', '#1a0a0e']},
+            {id: 'mossbank', label: 'Mossbank', swatch: ['#f3c267', '#ecefe0', '#121e1a']},
+            {id: 'submarine', label: 'Submarine', swatch: ['#44d4a0', '#d4e4e6', '#08191e']},
+            {id: 'gruvbox', label: 'Gruvbox', swatch: ['#fe8019', '#ebdbb2', '#282828']},
+            {id: 'monokai', label: 'Monokai', swatch: ['#f92672', '#f8f8f2', '#272822']},
+            {id: 'phosphor', label: 'Phosphor', swatch: ['#ffba3c', '#ffd194', '#0c0a05']},
+            {id: 'newsprint', label: 'Newsprint', swatch: ['#8b0000', '#1a1a1a', '#f0e8d4']}
+        ];
+        var STORAGE_KEY = 'amnuts-theme';
+        var html = document.documentElement;
+        var nameEl = document.getElementById('tp-name');
+        var prevBtn = document.querySelector('.tp-prev');
+        var nextBtn = document.querySelector('.tp-next');
+        var currentBtn = document.getElementById('tp-current');
+        var menu = document.getElementById('tp-menu');
+        var grid = document.getElementById('tp-grid');
+
+        var idx = 0;
+        try {
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                var i = THEMES.findIndex(function (t) {
+                    return t.id === saved;
+                });
+                if (i >= 0) idx = i;
+            }
+        } catch (e) {
+        }
+
+        function apply(newIdx) {
+            idx = ((newIdx % THEMES.length) + THEMES.length) % THEMES.length;
+            var t = THEMES[idx];
+            THEMES.forEach(function (th) {
+                html.classList.remove('theme-' + th.id);
+            });
+            html.classList.add('theme-' + t.id);
+            html.setAttribute('data-theme', t.id);
+            if (nameEl) nameEl.textContent = t.label.toLowerCase();
+            try {
+                localStorage.setItem(STORAGE_KEY, t.id);
+            } catch (e) {
+            }
+            // update menu active state
+            Array.prototype.forEach.call(grid.querySelectorAll('.tp-mi'), function (el) {
+                el.classList.toggle('active', el.getAttribute('data-theme') === t.id);
+            });
+        }
+
+        // build menu
+        THEMES.forEach(function (t) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tp-mi';
+            b.setAttribute('data-theme', t.id);
+            b.setAttribute('role', 'option');
+            b.innerHTML =
+                '<span class="mi-sw" aria-hidden="true">' +
+                '<i style="background:' + t.swatch[0] + '"></i>' +
+                '<i style="background:' + t.swatch[1] + '"></i>' +
+                '<i style="background:' + t.swatch[2] + '"></i>' +
+                '</span>' +
+                '<span class="mi-name">' + t.label.toLowerCase() + '</span>';
+            b.addEventListener('click', function () {
+                var i = THEMES.findIndex(function (th) {
+                    return th.id === t.id;
+                });
+                apply(i);
+                closeMenu();
+            });
+            grid.appendChild(b);
+        });
+
+        apply(idx);
+
+        function openMenu() {
+            menu.hidden = false;
+            currentBtn.setAttribute('aria-expanded', 'true');
+            document.addEventListener('click', onDocClick, true);
+            document.addEventListener('keydown', onEsc);
+        }
+
+        function closeMenu() {
+            menu.hidden = true;
+            currentBtn.setAttribute('aria-expanded', 'false');
+            document.removeEventListener('click', onDocClick, true);
+            document.removeEventListener('keydown', onEsc);
+        }
+
+        function onDocClick(e) {
+            if (!document.getElementById('theme-picker').contains(e.target)) closeMenu();
+        }
+
+        function onEsc(e) {
+            if (e.key === 'Escape') closeMenu();
+        }
+
+        prevBtn.addEventListener('click', function () {
+            apply(idx - 1);
+        });
+        nextBtn.addEventListener('click', function () {
+            apply(idx + 1);
+        });
+        currentBtn.addEventListener('click', function () {
+            if (menu.hidden) openMenu(); else closeMenu();
+        });
+
+        // keyboard: [ and ] cycle themes (when not typing)
+        document.addEventListener('keydown', function (e) {
+            var tag = (e.target && e.target.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            if (e.key === '[') {
+                apply(idx - 1);
+                e.preventDefault();
+            } else if (e.key === ']') {
+                apply(idx + 1);
+                e.preventDefault();
+            }
+        });
+    })();
+</script>
+</body>
+</html>
